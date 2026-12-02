@@ -1,0 +1,13 @@
+# Plugin manager / plugins
+lazy-lock.json.tmp
+
+# Swap and backup files
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Generated files
+tags
