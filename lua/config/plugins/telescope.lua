@@ -13,8 +13,13 @@ return {
           find_files = {
             theme = "ivy"
           }
+        },
+        extensions = {
+          fzf = {}
         }
       }
+
+      require('telescope').load_extension('fzf')
 
       local builtin = require('telescope.builtin')
       vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
@@ -24,6 +29,11 @@ return {
       vim.keymap.set('n', '<leader>en', function()
         builtin.find_files({
           cwd = vim.fn.stdpath("config")
+        })
+      end)
+      vim.keymap.set('n', '<leader>ep', function()
+        builtin.find_files({
+          cwd = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy")
         })
       end)
     end
